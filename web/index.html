@@ -15,9 +15,26 @@
     <canvas id="ink"></canvas>
     <canvas id="fx"></canvas>
 
-    <header class="bar top" id="palette"></header>
+    <header class="bar top" id="palette">
+      <div id="swatches"></div>
+      <nav id="docnav" hidden>
+        <button class="btn" data-action="prev" data-tip="Previous page" data-dwell="450" aria-label="Previous page">
+          <svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg>
+        </button>
+        <span id="page-label">1 / 1</span>
+        <button class="btn" data-action="next" data-tip="Next page" data-dwell="450" aria-label="Next page">
+          <svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg>
+        </button>
+        <button class="btn" data-action="close" data-tip="Close document" data-dwell="900" aria-label="Close document">
+          <svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg>
+        </button>
+      </nav>
+    </header>
 
     <aside class="bar left" id="tools">
+      <button class="btn" data-tool="select" data-tip="Select, move, resize" data-dwell="350" aria-label="Select">
+        <svg viewBox="0 0 24 24"><path d="M6 3.5v15l4-4 2.6 6 2.6-1.1-2.6-6H18z" fill="currentColor" stroke-width="1.6"/></svg>
+      </button>
       <button class="btn" data-tool="brush" data-tip="Brush" data-dwell="350" aria-label="Brush">
         <svg viewBox="0 0 24 24"><path d="M3 14c3-6 5 4 9-2s5-4 9 1"/></svg>
       </button>
@@ -40,7 +57,8 @@
     <aside class="bar right" id="actions">
       <button class="btn text" data-action="undo" data-tip="Undo" data-dwell="450">UNDO</button>
       <button class="btn text" data-action="redo" data-tip="Redo" data-dwell="450">REDO</button>
-      <button class="btn text" data-action="save" data-tip="Save PNG" data-dwell="600">SAVE</button>
+      <button class="btn text" data-action="delete" data-tip="Delete selected" data-dwell="600">DELETE</button>
+      <button class="btn text" data-action="save" data-tip="Save (PNG, or PDF for documents)" data-dwell="600">SAVE</button>
       <button class="btn text danger" data-action="clear" data-tip="Clear all" data-dwell="900">CLEAR</button>
     </aside>
 
@@ -50,7 +68,10 @@
       <button id="st-bg" class="link" title="Cycle background (B)">Camera</button>
       <select id="camera-select" title="Camera"></select>
       <span id="st-fps">0 fps</span>
+      <button id="open-btn" class="link" title="Open a PDF, Word, image or text file (O)">Open file</button>
       <button id="help-btn" class="link" title="Help (H)">Help</button>
+      <input id="file" type="file" hidden
+        accept=".pdf,.docx,.txt,.md,.csv,.json,.log,image/*,application/pdf">
     </footer>
 
     <div id="toast" role="status"></div>
@@ -59,17 +80,27 @@
       <div class="card">
         <h2>Gestures</h2>
         <dl>
-          <dt>Index finger up</dt><dd>Draw with the current tool</dd>
+          <dt>Index finger up</dt><dd>Draw with the current tool (with Select: grab, move, resize)</dd>
           <dt>Index + middle up</dt><dd>Move without drawing / select</dd>
           <dt>Hover on a button</dt><dd>Hold until the ring fills to pick it</dd>
           <dt>Fist or open palm</dt><dd>Lift the pen</dd>
           <dt>Mouse / touch</dt><dd>Draw and click directly, too</dd>
         </dl>
+        <h2>Editing and documents</h2>
+        <dl>
+          <dt>Select tool</dt><dd>Pick a drawing; drag it to move, drag a corner to resize</dd>
+          <dt>Colour / size</dt><dd>With something selected, changes that drawing</dd>
+          <dt>Open file</dt><dd>PDF, Word (.docx), image or text: drop it on the page or press O</dd>
+          <dt>Save</dt><dd>With a document open, saves an annotated PDF</dd>
+        </dl>
         <h2>Keyboard</h2>
         <dl>
           <dt>Z / Y</dt><dd>Undo / redo</dd>
           <dt>C</dt><dd>Clear canvas (undoable)</dd>
-          <dt>S</dt><dd>Save PNG</dd>
+          <dt>S / O</dt><dd>Save / open a file</dd>
+          <dt>V</dt><dd>Select tool</dd>
+          <dt>Delete / Esc</dt><dd>Delete selected / deselect</dd>
+          <dt>← / →</dt><dd>Previous / next page</dd>
           <dt>B</dt><dd>Cycle background</dd>
           <dt>[ / ]</dt><dd>Brush size</dd>
           <dt>1–8 &nbsp;E &nbsp;T</dt><dd>Colors, eraser, cycle tool</dd>

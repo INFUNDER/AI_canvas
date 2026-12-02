@@ -6,6 +6,11 @@ Draw in the air with your index finger using a webcam, MediaPipe hand tracking a
 
 The web version in [`web/`](web) runs entirely in the browser (MediaPipe Tasks for JavaScript), so no video ever leaves your device. It has the same tools and gestures as the desktop app, and also supports drawing with a mouse or touch and choosing a camera from the status bar.
 
+The web version also adds:
+
+- **Editable drawings:** every stroke and shape stays an object. The **Select** tool (`V`) picks one; drag it to move it, drag a corner handle to resize it, pick a colour or move the size slider to restyle it, and press **Delete** to remove it. All of it can be undone.
+- **Annotate documents:** open a PDF, Word (`.docx`), image or text file (Open file in the status bar, `O`, or drag the file onto the page). Each page keeps its own notes and undo history; `←`/`→` change page. **Save** then writes an annotated PDF of all the pages. Older formats (`.doc`, `.pptx`, `.xlsx`) need to be saved as PDF first.
+
 ## Run the desktop app (Python)
 
 ```bash
@@ -50,6 +55,6 @@ On macOS the app picks the built-in FaceTime camera by name, so it won't use an 
 | `filters.py` | One Euro filter for cursor smoothing |
 | `ui.py` | Panels, buttons, slider, toasts, help overlay |
 | `cameras.py` | Picks the built-in Mac camera over an iPhone (Continuity Camera) |
-| `web/` | Browser version, published with GitHub Pages |
+| `web/` | Browser version, published with GitHub Pages (`app.js` app, `docs.js` document loading) |
 
 To run the web version locally, serve the folder with `python -m http.server -d web`, then open http://localhost:8000. Browsers only allow camera access on `localhost` or over HTTPS.
