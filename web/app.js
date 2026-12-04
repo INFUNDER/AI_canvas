@@ -636,13 +636,15 @@ function updateSliderHover(clientPt) {
 
 // --- per-frame hand logic --------------------------------------------------------
 function onHand(landmarks, t) {
+  let raw = null;
   if (landmarks) {
     const pts = landmarks.map((lm) => ({ x: (1 - lm.x) * W, y: lm.y * H }));  // mirrored
     const fingers = fingersUp(pts);
     state.hand = pts;
     state.lastSeen = t;
     state.cursor = { x: filterX.filter(pts[8].x, t), y: filterY.filter(pts[8].y, t) };
-    state.gesture = stabilizer.update(classify(fingers));
+    raw = classify(fingers);
+    state.gesture = stabilizer.update(raw);
   } else if (t - state.lastSeen > HAND_LOST_GRACE) {
     if (stroke.source === "hand") endStroke();
     state.hand = state.cursor = null;
@@ -660,7 +662,8 @@ function onHand(landmarks, t) {
 
   if (state.gesture === Gesture.DRAW) {
     if (!stroke.active) beginStroke(state.cursor, "hand");
-    else if (stroke.source === "hand") extendStroke(state.cursor);
+    // Hold still while the pose is changing, so a folding finger doesn't drag the stroke along.
+    else if (stroke.source === "hand" && raw === Gesture.DRAW) extendStroke(state.cursor);
   } else if (stroke.source === "hand") {
     endStroke();
   }
@@ -680,6 +683,7 @@ function drawBackground() {
     bg.fillStyle = "#fff";
     bg.fillRect(r.x, r.y, r.w, r.h);
     bg.restore();
+    bg.imageSmoothingQuality = "high";  // keeps small text readable
     bg.drawImage(src, r.x, r.y, r.w, r.h);
     return;
   }
